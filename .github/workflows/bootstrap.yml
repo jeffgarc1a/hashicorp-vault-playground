@@ -1,13 +1,18 @@
 name: make bootstrap CI
 
 on:
-  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   bootstrap:
     runs-on: ubuntu-latest
     steps:
     - uses: hashicorp/setup-terraform@v3
+      with:
+        terraform_version: 1.6.2
     - uses: actions/checkout@v4
     - run: |
         terraform init
